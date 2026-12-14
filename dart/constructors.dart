@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 /// https://dart.dev/language/constructors
 
 // Default Constructor
@@ -29,7 +31,7 @@ class Car {
     late String brand;
     bool isElectric;
 
-    String get details => '${this.brand} is ${this?.isElectric ? null : 'not'} electric';
+    String get details => '${this.brand} is ${this.isElectric ? null : 'not'} electric';
 
     Car.ice({ required String brand }) : isElectric = false {
         this.brand = brand;
@@ -66,7 +68,7 @@ class Logger {
     bool mute = false;
 
     // _cache is library-private, thanks to the _ in front of its name.
-    static final Map<String, Logger> _cache = <String, Logger>{};
+    static final Map<String, Logger> _cache = new SplayTreeMap<String, Logger>();
 
     // Factory constructors can't access this
     factory Logger({ required String name}) {
